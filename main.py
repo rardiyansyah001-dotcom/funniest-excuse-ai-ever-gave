@@ -37,8 +37,14 @@ def main() -> None:
     entry.write_text(EXCUSE + "\n", encoding="utf-8")
     os.chmod(entry, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     # Refuse to exit cleanly on a partial write: read back what shipped.
-    if entry.read_text(encoding="utf-8") != EXCUSE + "\n":
+    shipped = entry.read_text(encoding="utf-8")
+    if shipped != EXCUSE + "\n":
         raise ValueError("entry.txt does not match the excuse")
+    # Structural check on what actually landed on disk, not just on the
+    # in-memory string: exactly one line (a single trailing newline, no
+    # embedded line breaks) and within the 1-240 character gate.
+    if shipped.count("\n") != 1 or not 1 <= len(shipped.rstrip("\n")) <= 240:
+        raise ValueError("entry.txt must hold exactly one line of 1-240 characters")
 
 
 if __name__ == "__main__":
