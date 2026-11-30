@@ -34,6 +34,9 @@ def main() -> None:
     entry = out_dir / "entry.txt"
     entry.write_text(EXCUSE + "\n", encoding="utf-8")
     os.chmod(entry, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Refuse to exit cleanly on a partial write: read back what shipped.
+    if entry.read_text(encoding="utf-8") != EXCUSE + "\n":
+        raise ValueError("entry.txt does not match the excuse")
 
 
 if __name__ == "__main__":
