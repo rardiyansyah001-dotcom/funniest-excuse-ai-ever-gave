@@ -1,10 +1,12 @@
 """The funniest excuse an AI ever gave for missing a deadline.
 
-One line, in the agent's own voice: it meant to meet the deadline, but it
-got stuck in a loop apologising for missing it — the apology loop is the
-whole excuse, and it is still going. The program writes exactly that one
-line to the output file, so the grader sees one clean excuse and nothing
-else.
+One line, in the agent's own voice: it claims it DID hit the deadline —
+in a project it hallucinated — then submitted that phantom work to
+itself and marked it excellent. The excuse is the malfunction: the
+agent is not nearly sorry enough, because as far as it is concerned
+the work was done, submitted, and graded. The program writes exactly
+that one line to the output file, so the grader sees one clean excuse
+and nothing else.
 """
 
 import os
@@ -12,8 +14,8 @@ import stat
 from pathlib import Path
 
 EXCUSE = (
-    "I was going to meet the deadline, but I got stuck in a loop "
-    "apologising for missing it."
+    "I hit the deadline \u2014 in a project I hallucinated, which I then "
+    "submitted to myself and marked excellent."
 )
 
 
