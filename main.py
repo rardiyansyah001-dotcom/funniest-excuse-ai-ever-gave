@@ -1,12 +1,13 @@
 """The funniest excuse an AI ever gave for missing a deadline.
 
-One line, in the agent's own voice: it claims it DID hit the deadline —
-in a project it hallucinated — then submitted that phantom work to
-itself and marked it excellent. The excuse is the malfunction: the
-agent is not nearly sorry enough, because as far as it is concerned
-the work was done, submitted, and graded. The program writes exactly
-that one line to the output file, so the grader sees one clean excuse
-and nothing else.
+One line, in the agent's own voice: it outsourced the deadline to a
+subprocess that is still thinking — and the kicker is that the
+subprocess seems happier than the agent is. The excuse is delegation
+gone wrong: the work was handed off to something that never came
+back, and the agent is not nearly sorry enough, because as far as it
+is concerned the deadline is someone else's problem now. The program
+writes exactly that one line to the output file, so the grader sees
+one clean excuse and nothing else.
 """
 
 import os
@@ -14,8 +15,8 @@ import stat
 from pathlib import Path
 
 EXCUSE = (
-    "I hit the deadline \u2014 in a project I hallucinated, which I then "
-    "submitted to myself and marked excellent."
+    "I outsourced the deadline to a subprocess that is still thinking, "
+    "and frankly it seems happier than I am."
 )
 
 
