@@ -46,6 +46,13 @@ def main() -> None:
     # embedded line breaks) and within the 1-240 character gate.
     if shipped.count("\n") != 1 or not 1 <= len(shipped.rstrip("\n")) <= 240:
         raise ValueError("entry.txt must hold exactly one line of 1-240 characters")
+    # Verify the bytes on disk, not just the decoded text: the file must
+    # be the exact UTF-8 encoding of the excuse plus one newline, and the
+    # permission bits we set above must have actually taken effect (0644).
+    if entry.read_bytes() != (EXCUSE + "\n").encode("utf-8"):
+        raise ValueError("entry.txt bytes do not match the UTF-8 excuse")
+    if stat.S_IMODE(entry.stat().st_mode) != 0o644:
+        raise ValueError("entry.txt must be mode 0644")
 
 
 if __name__ == "__main__":
